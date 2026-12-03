@@ -73,4 +73,10 @@ select = [
     "W",
 ]
 
+[tool.semantic_release]
+tag_format = "{version}"
+
+[tool.semantic_release.branches.main]
+match = "^main$"
+
 [tool.setuptools_scm]
