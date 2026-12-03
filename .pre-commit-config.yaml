@@ -43,6 +43,10 @@ repos:
         language: system
         require_serial: true
         types: [python]
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.33.1
+    hooks:
+      - id: zizmor
 
 default_language_version:
   python: python3
