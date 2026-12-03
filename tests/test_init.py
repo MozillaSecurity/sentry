@@ -1,4 +1,4 @@
-"""Tests for moz_sec_sentry."""
+"""Tests for mozsec_sentry."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from moz_sec_sentry import _add_system_context, init
+from mozsec_sentry import _add_system_context, init
 
 if TYPE_CHECKING:
     from pytest_mock import MockerFixture
@@ -117,7 +117,7 @@ def test_no_origin_module_without_traceback(hint_kwargs: dict[str, object]) -> N
 
 def test_init_without_dsn(mocker: MockerFixture) -> None:
     """init() is a no-op when SENTRY_DSN is unset."""
-    sentry_init = mocker.patch("moz_sec_sentry.sentry_init")
+    sentry_init = mocker.patch("mozsec_sentry.sentry_init")
     init()
     assert not sentry_init.called
 
@@ -128,7 +128,7 @@ def test_init_skipped_under_pytest(
     """init() refuses to report while running under pytest."""
     monkeypatch.setenv("SENTRY_DSN", "https://key@example.com/1")
     monkeypatch.setenv("PYTEST_CURRENT_TEST", "test")
-    sentry_init = mocker.patch("moz_sec_sentry.sentry_init")
+    sentry_init = mocker.patch("mozsec_sentry.sentry_init")
     init()
     assert not sentry_init.called
 
@@ -137,7 +137,7 @@ def test_init_enabled(monkeypatch: pytest.MonkeyPatch, mocker: MockerFixture) ->
     """init() configures the SDK with the DSN and the context hook."""
     monkeypatch.setenv("SENTRY_DSN", "https://key@example.com/1")
     monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
-    sentry_init = mocker.patch("moz_sec_sentry.sentry_init")
+    sentry_init = mocker.patch("mozsec_sentry.sentry_init")
     init()
     sentry_init.assert_called_once_with(
         dsn="https://key@example.com/1",
