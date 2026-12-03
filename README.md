@@ -1,4 +1,4 @@
-# moz-sec-sentry
+# mozsec-sentry
 
 Common config for [Sentry](https://sentry.io/) for Fuzzing tools.
 
@@ -9,19 +9,15 @@ attached to every event.
 ## Install
 
 ```sh
-pip install moz-sec-sentry
+pip install mozsec-sentry
 ```
-
-> **Note:** the distribution is named `moz-sec-sentry` rather than `sentry`,
-> because that name belongs to Sentry itself on PyPI. The module matches:
-> `import moz_sec_sentry`.
 
 ## Usage
 
 Call `init()` once, as early as possible in your program's startup:
 
 ```python
-from moz_sec_sentry import init
+from mozsec_sentry import init
 
 init()
 ```
