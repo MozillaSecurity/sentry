@@ -17,9 +17,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - python-version: "3.9"
-            platform: ubuntu-latest
-            toxenv: py39
           - python-version: "3.10"
             platform: ubuntu-latest
             toxenv: py310
@@ -38,6 +35,9 @@ jobs:
           - python-version: "3.13"
             platform: windows-latest
             toxenv: py313
+          - python-version: "3.14"
+            platform: windows-latest
+            toxenv: py314
 
     steps:
       - uses: actions/checkout@v7
@@ -65,13 +65,13 @@ jobs:
       id-token: write
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # setuptools_scm needs tags to derive a release version
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
